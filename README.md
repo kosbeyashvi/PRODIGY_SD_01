@@ -110,3 +110,7 @@ Developed as Task 1 of the Software Development Internship Program at Prodigy In
 ## Author
 
 Yashvi Kosbe
+
+## Application Screenshot
+
+![Temperature Converter Screenshot](screenshots/screenshot.png)
