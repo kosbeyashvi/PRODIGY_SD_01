@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <p class="eyebrow">PRODIGY INFOTECH · SOFTWARE DEVELOPMENT</p>
+            <h1>Temperature Converter</h1>
+            <p class="subtitle">Convert temperatures with accuracy and ease.</p>
+        </header>
+
+        <section class="converter-card">
+            <form method="POST">
+
+                <label for="temperature">Enter temperature</label>
+                <input
+                    type="number"
+                    step="any"
+                    id="temperature"
+                    name="temperature"
+                    placeholder="e.g. 25"
+                    value="{{ temperature }}"
+                    required
+                >
+
+                <label for="unit">Select original unit</label>
+                <select id="unit" name="unit">
+                    <option value="C" {% if unit == 'C' %}selected{% endif %}>Celsius (°C)</option>
+                    <option value="F" {% if unit == 'F' %}selected{% endif %}>Fahrenheit (°F)</option>
+                    <option value="K" {% if unit == 'K' %}selected{% endif %}>Kelvin (K)</option>
+                </select>
+
+                <button type="submit">Convert Temperature</button>
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if results %}
+                <div class="results">
+                    <h2>Conversion Results</h2>
+
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span>Celsius</span>
+                            <strong>{{ "%.2f"|format(results.Celsius) }} °C</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Fahrenheit</span>
+                            <strong>{{ "%.2f"|format(results.Fahrenheit) }} °F</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Kelvin</span>
+                            <strong>{{ "%.2f"|format(results.Kelvin) }} K</strong>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <footer>
+            Built with Python and Flask
+        </footer>
+    </main>
+
+</body>
+</html>
